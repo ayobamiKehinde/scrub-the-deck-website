@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Inter, Playfair_Display, Caveat } from "next/font/google";
 import Script from "next/script";
 import ConditionalChrome from "@/components/layout/ConditionalChrome";
+import { SEEDLEGALS_MARKETPLACE_URL, SEEDLEGALS_PARTNER_TEXT } from "@/lib/seedlegals";
 import "./globals.css";
 
 // Bebas Neue — matches the condensed all-caps logo baked into the hero video
@@ -41,8 +42,18 @@ const siteJsonLd = {
       url: "https://scrubthedeck.com",
       logo: "https://scrubthedeck.com/images/og-default.jpg",
       description:
-        "Specialist pitch deck agency with an 82% fundraising success rate. Founded by David Pugh.",
+        "Specialist pitch deck agency with an 82% fundraising success rate. Founded by David Pugh. Official SeedLegals partner.",
       founder: { "@id": "https://scrubthedeck.com/#david-pugh" },
+      // schema.org has no "partner" property, so the partnership is expressed
+      // as the free offer SeedLegals subscribers get
+      makesOffer: {
+        "@type": "Offer",
+        name: "Free Investor Readiness Review for SeedLegals subscribers",
+        description: SEEDLEGALS_PARTNER_TEXT,
+        price: "0",
+        priceCurrency: "GBP",
+        url: SEEDLEGALS_MARKETPLACE_URL,
+      },
       sameAs: [
         "https://www.linkedin.com/in/scrubthedeck/",
         "https://www.linkedin.com/company/scrub-the-deck",

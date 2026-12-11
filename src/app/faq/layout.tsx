@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SEEDLEGALS_FAQ } from "@/lib/seedlegals";
 
 export const metadata: Metadata = {
   title: "FAQ | Scrub the Deck – Pitch Deck Agency",
@@ -65,6 +66,14 @@ const faqJsonLd = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "We guarantee our process is built on 22 years of investor feedback and an 82% success rate. We do not guarantee investment — no one honestly can — but we guarantee you will have the strongest possible pitch for your opportunity.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: SEEDLEGALS_FAQ.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: SEEDLEGALS_FAQ.answer,
       },
     },
   ],

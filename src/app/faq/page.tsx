@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { SEEDLEGALS_FAQ } from "@/lib/seedlegals";
 import styles from "./faq.module.css";
 
 const FAQ_VIDEOS = [
@@ -89,6 +91,15 @@ export default function FAQPage() {
           <FAQCard key={v.id} {...v} onOpen={openModal} />
         ))}
       </div>
+
+      {/* Written answer (no video) — visible text so the FAQPage JSON-LD entry matches the page */}
+      <section className={styles.written}>
+        <h2 className={styles.writtenQuestion}>{SEEDLEGALS_FAQ.question}</h2>
+        <p className={styles.writtenAnswer}>
+          {SEEDLEGALS_FAQ.answer}{" "}
+          <Link href="/seedlegals" className={styles.writtenLink}>Find out more →</Link>
+        </p>
+      </section>
 
       {activeId !== null && (
         <VideoModal videoId={activeId} onClose={closeModal} />

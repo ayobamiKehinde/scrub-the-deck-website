@@ -229,3 +229,39 @@
   background: rgba(0,212,212,0.25);
   border-color: var(--colour-teal);
 }
+
+/* ─── Written answer (below the video grid) ─────────────────────── */
+.written {
+  max-width: 1100px;
+  margin: calc(-1 * var(--space-2xl)) auto 0;
+  padding: 0 var(--space-md) var(--space-4xl);
+}
+
+.writtenQuestion {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--colour-white);
+  margin: 0 0 var(--space-sm);
+  line-height: 1.2;
+}
+
+.writtenAnswer {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--colour-muted);
+  margin: 0;
+  max-width: 640px;
+}
+
+.writtenLink {
+  color: var(--colour-teal);
+  white-space: nowrap;
+}
+
+.writtenLink:hover {
+  opacity: 0.7;
+}

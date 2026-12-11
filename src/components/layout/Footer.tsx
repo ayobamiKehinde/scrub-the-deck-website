@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SEEDLEGALS_MARKETPLACE_URL, SEEDLEGALS_PARTNER_TEXT } from "@/lib/seedlegals";
 import styles from "./Footer.module.css";
 
 const NAV_LINKS = [
@@ -37,6 +38,14 @@ export default function Footer() {
               className={styles.partnerLogo}
             />
           </Link>
+          <a
+            href={SEEDLEGALS_MARKETPLACE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.partnerText}
+          >
+            {SEEDLEGALS_PARTNER_TEXT}
+          </a>
         </div>
 
         <nav className={styles.nav} aria-label="Footer navigation">
